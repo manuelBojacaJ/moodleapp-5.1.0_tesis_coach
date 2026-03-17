@@ -1,0 +1,24 @@
+/**
+ * @file src/theme/custom/_login-logo.scss
+ * @description Login logo sizing and visibility overrides.
+ *
+ * @section Login Logo Overrides
+ * @description Size and visibility tweaks for login branding.
+ */
+.core-logo {
+	margin: 15% auto 5% !important;
+	max-height: 200px !important;
+}
+
+core-site-logo[logotype='top'] img.core-logo {
+	margin: auto !important;
+	max-height: 38px !important;
+}
+
+.core-logo-sitename {
+	display: none !important;
+}
+
+.core-siteurl {
+	display: none !important;
+}

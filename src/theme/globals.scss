@@ -4,8 +4,8 @@
  * Place here the different files you should import to use global variables.
  */
 
-$font-path: "../assets/fonts";
-$assets-path: "../assets";
+$font-path: "/assets/fonts";
+$assets-path: "/assets";
 
 @import "./helpers/helpers";
 @import "./globals.custom";

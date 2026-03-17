@@ -1,0 +1,139 @@
+/**
+ * @file src/theme/custom/_login-tokens.scss
+ * @description Design tokens for login and accounts pages.
+ *
+ * @section Login Theme Tokens
+ * @description Design tokens for login and accounts pages.
+ *
+ * @note
+ * Tokens are grouped by concern (screen, sheet, controls, typography). This is
+ * the only place you should adjust sizes, colors, and box model values.
+ */
+/**
+ * @section Login Token Dictionary (AI)
+ * @description
+ * screen: background color and viewport alignment for login pages.
+ * sheet: card container dimensions and padding.
+ * methods/sign-up: inner box layout inside the sheet.
+ * controls: width, border, and icon styling for inputs/buttons.
+ * buttons: padding and default border color for login actions.
+ * greeting: headline typography above the form.
+ * primary/secondary actions: emphasis controls for main and auxiliary actions.
+ *
+ * @note
+ * Units are required. Percent-based widths are relative to the methods container.
+ */
+/**
+ * @section Login Token Usage (AI)
+ * @description
+ * Fast path for automation:
+ * 1) Set --login-screen-blue for the background.
+ * 2) Tune --login-sheet-* for the bottom sheet shape.
+ * 3) Tune --login-control-* and --login-input-* for input sizing.
+ * 4) Tune --login-primary-action-* for the CTA look.
+ */
+:root {
+	/** @group Screen */
+	/** @note Base color for the login background. Override to decouple from bottom bar. */
+	--login-screen-blue: #{$bottom-bar-background-color};
+	--login-screen-background: var(--login-screen-blue);
+	--login-screen-align-default: flex-end;
+	--login-screen-align-credentials: flex-start;
+	--login-screen-padding: 24px;
+	--login-screen-padding-credentials: 24px 0 0;
+
+	/** @group Sheet */
+	--login-sheet-background: #ffffff;
+	--login-sheet-text-color: #101522;
+	--login-sheet-radius: 32px;
+	--login-sheet-shadow: 0 18px 40px rgba(0,0,0,0.25);
+	--login-sheet-width: min(420px, 92vw);
+	--login-sheet-padding-top: 28px;
+	--login-sheet-padding-x: 22px;
+	--login-sheet-padding-bottom: 22px;
+	--login-sheet-padding: var(--login-sheet-padding-top) var(--login-sheet-padding-x) var(--login-sheet-padding-bottom);
+
+	/** @group Methods Box */
+	--login-methods-padding-top: 28px;
+	--login-methods-padding-x: 22px;
+	--login-methods-padding-bottom: 16px;
+	--login-methods-padding: var(--login-methods-padding-top) var(--login-methods-padding-x) var(--login-methods-padding-bottom);
+	--login-methods-min-height: 60vh;
+	--login-methods-radius: var(--login-sheet-radius) var(--login-sheet-radius) 0 0;
+	--login-methods-shadow: none;
+
+	/** @group Signup Box */
+	--login-signup-padding-top: 0px;
+	--login-signup-padding-x: 22px;
+	--login-signup-padding-bottom: 22px;
+	--login-signup-padding: var(--login-signup-padding-top) var(--login-signup-padding-x) var(--login-signup-padding-bottom);
+	--login-signup-radius: 0;
+	--login-signup-shadow: none;
+
+	/** @group Info Box */
+	--login-info-box-width: var(--login-sheet-width);
+	--login-info-box-margin-bottom: 16px;
+
+	/** @group Controls */
+	--login-control-width: 86%;
+	--login-control-max-width: 320px;
+	--login-control-radius: 24px;
+	--login-control-height: 50px;
+	--login-control-border-width: 1px;
+	--login-control-border-color: rgba(0,0,0,0.18);
+	--login-control-icon-size: 16px;
+	--login-control-icon-color: rgba(0,0,0,0.55);
+	--login-control-icon-gap: 10px;
+	--login-control-gap: 12px;
+
+	/** @group Inputs */
+	--login-input-font-size: 14px;
+	--login-input-padding-x: 18px;
+	--login-input-toggle-gap: 6px;
+	--login-input-height: var(--login-control-height);
+
+	/** @group Buttons */
+	--login-button-padding-x: 20px;
+	--login-button-border-color: var(--login-control-border-color);
+	--login-button-height: var(--login-control-height);
+
+	/** @group Separator */
+	--login-separator-padding-y: 4px;
+	--login-separator-margin-top: 6px;
+
+	/** @group Greeting */
+	--login-greeting-color: var(--login-screen-blue);
+	--login-greeting-font-size: 38px;
+	--login-greeting-font-weight: 800;
+	--login-greeting-line-height: 1.2;
+	--login-greeting-margin-top: 30px;
+	--login-greeting-margin-bottom: 24px;
+
+	/** @group Primary Action */
+	--login-primary-action-font-size: 17px;
+	--login-primary-action-font-weight: 800;
+	--login-primary-action-background: #{$brand-color};
+	--login-primary-action-color: #1b2250;
+	--login-primary-action-opacity: 1;
+	--login-primary-action-margin-bottom: 8px;
+
+	/** @group Secondary Action */
+	--login-secondary-action-font-size: 0.85em;
+	--login-secondary-action-opacity: 0.75;
+	--login-secondary-action-color: var(--login-sheet-text-color);
+	--login-secondary-action-margin-top: 0px;
+}
+
+/**
+ * @section Login Dark Tokens
+ * @description Color-safe overrides for dark mode contexts.
+ *
+ * @note
+ * Only override tokens here; never add layout rules.
+ */
+:root.dark {
+	--login-control-border-color: rgba(255,255,255,0.24);
+	--login-control-icon-color: rgba(255,255,255,0.75);
+	--login-greeting-color: var(--login-sheet-text-color);
+	--login-secondary-action-color: var(--login-sheet-text-color);
+}

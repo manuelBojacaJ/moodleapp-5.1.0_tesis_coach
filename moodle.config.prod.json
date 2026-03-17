@@ -1,0 +1,21 @@
+{
+  "app_id": "com.tesis.coach",
+  "appname": "Tesis Coach",
+  "default_lang": "es",
+  "languages": {
+    "en": "English",
+    "es": "Español"
+  },
+  "displayqroncredentialscreen?": false,
+  "displayqronsitescreen?": false,
+  "sites": [{ "name": "Tesis Coach", "url": "https://testia.buendata.com" }],
+  "sitename": "Tesis Coach",
+  "onlyallowlistedsites": true,
+  "privacypolicy": "https://47512122.hs-sites.com/pol%C3%ADtica-de-privacidad",
+  "notificoncolor": "#ffffff",
+  "appstores": {
+    "android": "com.tesis.coach",
+    "ios": "id1667400697"
+  },
+  "forceLoginLogo": true
+}

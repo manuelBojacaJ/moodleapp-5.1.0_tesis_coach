@@ -16,24 +16,13 @@
     <core-loading [hideUntil]="handlersLoaded" placeholderType="column" placeholderHeight="48px">
         <ion-list>
             @if (siteInfo) {
-                @if (displaySiteUrl) {
-                    <!-- Site info with URL and clickable. -->
-                    <ion-item button class="core-usermenu-siteinfo ion-text-wrap" lines="full" [detail]="false" [href]="siteUrl" core-link>
-                        <ion-label>
-                            <!-- Show site logo. -->
-                            <core-site-logo [hideOnError]="true" siteNameMode="p" />
-                            <a [href]="siteUrl" core-link class="core-usermenu-siteurl">{{ siteUrl }}</a>
-                        </ion-label>
-                    </ion-item>
-                } @else {
-                    <!-- Site info without URL and not clickable. -->
+                <!-- Site info without URL text. -->
                     <ion-item class="core-usermenu-siteinfo ion-text-wrap" lines="full" [detail]="false">
                         <ion-label>
                             <!-- Show site logo. -->
-                            <core-site-logo [hideOnError]="true" siteNameMode="p" />
+                            <core-site-logo [hideOnError]="true" siteNameMode="p" logoType="menu" />
                         </ion-label>
                     </ion-item>
-                }
 
                 <ion-item button class="core-usermenu-profile ion-text-wrap" lines="full" (click)="openUserProfile($event)" [detail]="true">
                     <core-user-avatar [site]="siteInfo" [userId]="siteInfo.userid" [linkProfile]="false" slot="start" />

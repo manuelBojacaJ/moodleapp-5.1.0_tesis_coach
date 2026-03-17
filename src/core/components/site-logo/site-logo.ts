@@ -18,11 +18,13 @@ import { CoreEventObserver, CoreEvents } from '@singletons/events';
 import { CoreSite } from '@classes/sites/site';
 import { toBoolean } from '@/core/transforms/boolean';
 import { CorePromiseUtils } from '@singletons/promise-utils';
+import { CoreSettingsHelper } from '@features/settings/services/settings-helper';
 import { CoreUnauthenticatedSite } from '@classes/sites/unauthenticated-site';
 import { CoreConstants } from '@/core/constants';
 import { CoreBaseModule } from '@/core/base.module';
 import { CoreExternalContentDirective } from '@directives/external-content';
 import { CoreFormatTextDirective } from '@directives/format-text';
+import { Subscription } from 'rxjs';
 
 /**
  * Component to render the current site logo.
@@ -43,7 +45,7 @@ export class CoreSiteLogoComponent implements OnInit, OnDestroy {
     @Input() siteNameMode: CoreSiteLogoSiteNameMode = CoreSiteLogoSiteNameMode.NOTAG;
     @Input({ transform: toBoolean }) showLogo = true;
     @Input() site?: CoreSite | CoreUnauthenticatedSite;
-    @Input() logoType: 'top' | 'login' = 'login';
+    @Input() logoType: 'top' | 'login' | 'menu' = 'login';
 
     siteName?: string;
     siteId?: string;
@@ -55,6 +57,7 @@ export class CoreSiteLogoComponent implements OnInit, OnDestroy {
     appName = CoreConstants.CONFIG.appname;
 
     protected updateSiteObserver?: CoreEventObserver;
+    protected darkModeObserver?: Subscription;
 
     /**
      * @inheritdoc
@@ -66,8 +69,14 @@ export class CoreSiteLogoComponent implements OnInit, OnDestroy {
             await this.loadInfo();
         }, this.siteId);
 
-        this.fallbackLogo = this.logoType === 'top' ? 'assets/img/top_logo.png' : 'assets/img/login_logo.png';
+        this.setFallbackLogo();
         this.showSiteName = this.logoType !== 'top';
+
+        if (this.logoType === 'top' || this.logoType === 'login' || this.logoType === 'menu') {
+            this.darkModeObserver = CoreSettingsHelper.onDarkModeChange().subscribe(() => {
+                this.setFallbackLogo();
+            });
+        }
 
         await this.loadInfo();
     }
@@ -113,6 +122,8 @@ export class CoreSiteLogoComponent implements OnInit, OnDestroy {
 
         if (this.logoType === 'top' && site.getShowTopLogo() === 'hidden') {
             this.showLogo = false;
+        } else if (this.logoType === 'menu') {
+            this.siteLogo = this.getMenuLogoUrl();
         } else {
             // Get the public config to avoid race conditions when retrieving the logo.
             const siteConfig = await CorePromiseUtils.ignoreErrors(site.getPublicConfig());
@@ -130,8 +141,40 @@ export class CoreSiteLogoComponent implements OnInit, OnDestroy {
      */
     ngOnDestroy(): void {
         this.updateSiteObserver?.off();
+        this.darkModeObserver?.unsubscribe();
     }
 
+    /**
+     * Set the fallback logo based on type and current theme.
+     */
+    protected setFallbackLogo(): void {
+        if (this.logoType === 'menu') {
+            const menuLogo = this.getMenuLogoUrl();
+            this.fallbackLogo = menuLogo;
+            this.siteLogo = menuLogo;
+            return;
+        }
+
+        const isDark = CoreSettingsHelper.isDarkModeEnabled();
+        if (this.logoType === 'top') {
+            this.fallbackLogo = isDark
+                ? 'assets/img/top_logo_dark.png'
+                : 'assets/img/top_logo.png';
+        } else {
+            this.fallbackLogo = isDark
+                ? 'assets/img/login_logo_dark.png'
+                : 'assets/img/login_logo.png';
+        }
+    }
+
+        /**
+     * Get the appropriate menu logo asset path based on the current theme.
+     */
+    protected getMenuLogoUrl(): string {
+        return CoreSettingsHelper.isDarkModeEnabled()
+            ? 'assets/img/login_logo.png'
+            : 'assets/img/login_logo_org.png';
+    }
 }
 
 export const enum CoreSiteLogoSiteNameMode {

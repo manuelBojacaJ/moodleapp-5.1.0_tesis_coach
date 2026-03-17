@@ -1,5 +1,9 @@
-/*
- * App Custom App variables SCSS
- * ----------------------------------------------------------------------------
- * Place here all custom app variables.
+/**
+ * @file src/theme/globals.custom.scss
+ * @description Entry point for custom theme modules.
+ *
+ * @note
+ * All custom styling lives in src/theme/custom/*.scss. This file only imports the
+ * central index so automation can swap or version the folder.
  */
+@import "custom/index";

@@ -1,0 +1,27 @@
+/**
+ * @file src/theme/custom/_ai-contract.scss
+ * @description Documentation and rules for automated theme changes.
+ *
+ * @section AI Contract
+ * @description
+ * This theme is the single source of truth for the login UI. Automated tooling
+ * (human or AI) must follow these rules to avoid regressions:
+ * 1) Only change visual behavior by editing CSS custom properties under
+ *    "Login Theme Tokens" unless a new feature requires a new token.
+ * 2) Do not rename tokens without updating all mixins that consume them.
+ * 3) All numeric tokens must include units (px, %, em, vh, etc.).
+ * 4) For dark mode, only override tokens in :root.dark.
+ * 5) Keep layout logic in mixins; keep values in tokens.
+ */
+
+/**
+ * @section AI Maintenance Checklist
+ * @description
+ * Use this sequence when evolving the login experience:
+ * 1) Update or add tokens in "Login Theme Tokens".
+ * 2) If a new login page is introduced, add it to $login-pages-all and decide whether
+ *    it belongs in $login-pages-sheet (sheeted) or page-specific layout (full width).
+ * 3) Only if a new component style is required, extend the relevant mixin; avoid
+ *    adding page-specific one-off rules.
+ * 4) For dark mode adjustments, only override tokens in :root.dark.
+ */

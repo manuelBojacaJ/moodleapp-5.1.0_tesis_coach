@@ -1,0 +1,9 @@
+/**
+ * @file src/theme/custom/_index.scss
+ * @description Central import hub for custom theme modules.
+ *
+ * @note
+ * Keep imports ordered: foundation -> feature packs (login).
+ */
+@import "foundation";
+@import "login";

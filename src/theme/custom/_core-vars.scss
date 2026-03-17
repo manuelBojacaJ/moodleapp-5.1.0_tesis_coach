@@ -1,0 +1,25 @@
+/**
+ * @file src/theme/custom/_core-vars.scss
+ * @description App-wide CSS custom properties derived from SCSS tokens.
+ *
+ * @section Global CSS Variables
+ * @description App-wide custom properties.
+ */
+:root {
+	/** @group Progress Bar */
+	--core-progressbar-background: #{$progress-bar-background-color};
+	--core-progressbar-color: #{$progress-bar-color};
+
+	/** @group Bottom Tabs */
+	--core-bottom-tabs-background: #{$bottom-bar-background-color};
+	--core-bottom-tabs-color: #{$bottom-icons-tabs-color};
+	--core-bottom-tabs-color-selected: #{$bottom-icons-tabs-active-color};
+	--core-bottom-tabs-badge-color: #{$bottom-badge-tabs-color};
+	--core-bottom-tabs-badge-text-color: #{$bottom-badge-text-tabs-color};
+
+	/** @group Header */
+	--core-header-buttons-background: #{$tools-bar-button-background-color};
+	--core-header-buttons-color: #{$tools-bar-button-color};
+	--core-header-toolbar-background: #{$tools-bar-background-color};
+	--core-header-toolbar-color: #{$tools-bar-text-color};
+}

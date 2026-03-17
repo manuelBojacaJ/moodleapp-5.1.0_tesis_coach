@@ -1,0 +1,123 @@
+/**
+ * @file src/theme/custom/_login-pages.scss
+ * @description Page-level selectors for login screens.
+ *
+ * @section Login Page Targets
+ * @description Selector lists used to apply mixins consistently.
+ */
+
+/** @const {List} */
+$login-pages-all: (
+	page-core-login-credentials,
+	page-core-login-site,
+	page-core-login-sites,
+	page-core-login-reconnect,
+	page-core-login-email-signup,
+	page-core-login-forgotten-password,
+	page-core-login-change-password,
+	page-core-login-logout
+);
+
+/** @const {List} */
+$login-pages-sheet: (
+	page-core-login-site,
+	page-core-login-reconnect,
+	page-core-login-email-signup,
+	page-core-login-forgotten-password,
+	page-core-login-change-password,
+	page-core-login-logout
+);
+
+#{$login-pages-all} {
+	@include login-header-theme();
+}
+
+#{$login-pages-sheet} {
+	@include login-palette-fixed();
+	@include login-screen-layout();
+	@include login-sheet-container();
+}
+
+page-core-login-logout ion-content > core-loading {
+	display: block;
+	min-height: auto;
+	max-width: none;
+	@include login-sheet-box();
+}
+
+/**
+ * @section Login Credentials Layout
+ * @description Flat background with header logo and bottom sheet.
+ *
+ * @note
+ * Page-level overrides should only set tokens, then consume shared mixins.
+ */
+page-core-login-credentials {
+	--login-screen-background: var(--login-screen-blue);
+	--login-sheet-background: var(--core-login-background);
+	--login-sheet-text-color: var(--core-login-text-color);
+	--login-greeting-color: var(--login-sheet-text-color);
+
+	@include login-screen-layout(
+		var(--login-screen-align-credentials),
+		var(--login-screen-padding-credentials)
+	);
+	@include login-rounded-controls();
+	@include login-greeting();
+	@include login-primary-action();
+
+	ion-content.limited-width > core-loading.core-loading-loaded {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		min-height: 100%;
+		max-width: none;
+		width: 100%;
+		box-sizing: border-box;
+	}
+
+	.core-login-info-box {
+		width: var(--login-info-box-width);
+		margin-bottom: var(--login-info-box-margin-bottom);
+	}
+
+	.core-login-methods {
+		width: 100%;
+		max-width: none;
+		margin-top: auto;
+		background: var(--login-sheet-background);
+		color: var(--login-sheet-text-color);
+		border-radius: var(--login-methods-radius);
+		padding: var(--login-methods-padding);
+		min-height: var(--login-methods-min-height);
+		box-shadow: var(--login-methods-shadow);
+		box-sizing: border-box;
+	}
+
+	.core-login-sign-up {
+		width: 100%;
+		max-width: none;
+		margin-top: 0;
+		background: var(--login-sheet-background);
+		color: var(--login-sheet-text-color);
+		border-radius: var(--login-signup-radius);
+		padding: var(--login-signup-padding);
+		box-shadow: var(--login-signup-shadow);
+		box-sizing: border-box;
+	}
+}
+
+/**
+ * @section Accounts Layout
+ * @description Full-width accounts list on the same background.
+ */
+page-core-login-sites {
+	--login-screen-background: var(--login-screen-blue);
+
+	ion-content {
+		--background: var(--login-screen-background) !important;
+		background: var(--login-screen-background);
+	}
+
+	@include login-full-width-content();
+}

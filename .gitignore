@@ -73,6 +73,3 @@ Thumbs.db
 /src/assets/lang/*
 /src/assets/env.json
 /src/assets/fonts/icons.json
-
-/moodle.config.*.json
-!/moodle.config.example.json

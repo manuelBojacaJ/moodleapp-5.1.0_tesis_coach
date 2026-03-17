@@ -1,0 +1,92 @@
+/**
+ * @file src/theme/custom/_typography.scss
+ * @description Font-face declarations and global font enforcement.
+ *
+ * @section Typography
+ * @description Local font-face declarations and font stacks.
+ *
+ * @note
+ * All font families should be declared here to keep the cascade centralized.
+ * $font-path must resolve to the assets folder that contains the font files.
+ */
+
+/** @const {String} @description Primary app font stack. */
+$app-font-family: "\"Montserrat\", sans-serif";
+
+/**
+ * @mixin font-face
+ * @description Declare a local font-face from $font-path.
+ * @param {String} $name
+ * @param {String} $file
+ * @param {Number} $weight
+ * @param {String} $style
+ */
+@mixin font-face($name, $file, $weight, $style: normal) {
+	@font-face {
+		font-family: "#{$name}";
+		src: url("#{$font-path}/#{$file}") format("truetype");
+		font-weight: $weight;
+		font-style: $style;
+		font-display: swap;
+	}
+}
+
+/**
+ * @const {List}
+ * @description File/weight/style tuples for Montserrat.
+ */
+$montserrat-fonts: (
+	(file: "montserrat/Montserrat-Light.ttf", weight: 300, style: normal),
+	(file: "montserrat/Montserrat-LightItalic.ttf", weight: 300, style: italic),
+	(file: "montserrat/Montserrat-Regular.ttf", weight: 400, style: normal),
+	(file: "montserrat/Montserrat-Italic.ttf", weight: 400, style: italic),
+	(file: "montserrat/Montserrat-SemiBold.ttf", weight: 600, style: normal),
+	(file: "montserrat/Montserrat-SemiBoldItalic.ttf", weight: 600, style: italic),
+	(file: "montserrat/Montserrat-Bold.ttf", weight: 700, style: normal),
+	(file: "montserrat/Montserrat-BoldItalic.ttf", weight: 700, style: italic),
+	(file: "montserrat/Montserrat-ExtraBold.ttf", weight: 800, style: normal),
+	(file: "montserrat/Montserrat-ExtraBoldItalic.ttf", weight: 800, style: italic)
+);
+
+@each $font in $montserrat-fonts {
+	@include font-face(
+		"Montserrat",
+		map-get($font, file),
+		map-get($font, weight),
+		map-get($font, style)
+	);
+}
+
+/**
+ * @section Font System Overrides
+ * @description Enforce the app font at the CSS variable and element levels.
+ */
+
+/**
+ * @mixin font-system-vars
+ * @description Apply font variables with strong cascade priority.
+ */
+@mixin font-system-vars() {
+	--ion-default-font: #{$app-font-family} !important;
+	--ion-font-family: #{$app-font-family}, serif !important;
+}
+
+/**
+ * @mixin font-system-apply
+ * @description Apply the font-family to top-level elements.
+ */
+@mixin font-system-apply() {
+	font-family: var(--ion-font-family) !important;
+}
+
+:root,
+:root.dark {
+	@include font-system-vars();
+}
+
+html,
+body,
+ion-app,
+.ion-page {
+	@include font-system-apply();
+}

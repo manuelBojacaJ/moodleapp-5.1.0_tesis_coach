@@ -28,8 +28,8 @@
         "dev:android:app": "ionic cordova run android --livereload --external --ssl",
         "dev:android:cordova": "npm run dev --prefix cordova-plugin-moodleapp",
         "dev:ios": "ionic cordova run ios",
-        "prod:android": "npm run prod --prefix cordova-plugin-moodleapp && NODE_ENV=production ionic cordova run android --prod",
-        "prod:ios": "NODE_ENV=production ionic cordova run ios --prod",
+        "prod:android": "npm run prod --prefix cordova-plugin-moodleapp && ionic cordova plugin add cordova-plugin-moodleapp && gulp && NODE_ENV=production ionic cordova run android --prod",
+        "prod:ios": "npm run prod --prefix cordova-plugin-moodleapp && ionic cordova plugin add cordova-plugin-moodleapp && gulp && NODE_ENV=production ionic cordova run ios --prod",
         "test": "NODE_ENV=testing gulp && jest --verbose",
         "test:ci": "NODE_ENV=testing gulp && jest -ci --runInBand --verbose",
         "test:watch": "NODE_ENV=testing gulp watch & jest --watch",
@@ -221,10 +221,7 @@
             "cordova-plugin-local-notification": {
                 "ANDROID_SUPPORT_V4_VERSION": "26.+"
             },
-            "cordova-plugin-moodleapp": {
-                "ANDROIDX_VERSION": "1.0.0",
-                "ANDROIDX_APPCOMPAT_VERSION": "1.3.1"
-            },
+            "cordova-plugin-moodleapp": {},
             "cordova-plugin-network-information": {},
             "cordova-plugin-prevent-override": {},
             "cordova-plugin-screen-orientation": {},

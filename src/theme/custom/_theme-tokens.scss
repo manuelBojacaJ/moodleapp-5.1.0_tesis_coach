@@ -1,0 +1,34 @@
+/**
+ * @file src/theme/custom/_theme-tokens.scss
+ * @description Base SCSS tokens for app-wide colors.
+ *
+ * @section Theme Tokens
+ * @description Base SCSS color tokens used to generate CSS custom properties.
+ *
+ * @note
+ * These are SCSS-only tokens. Do not read them from runtime CSS.
+ */
+/** @type {Color} @default #ffffff */
+$tools-bar-background-color:        #ffffff;
+/** @type {Color} @default #000000 */
+$tools-bar-text-color:              #000000;
+/** @type {Color} @default #000000 */
+$tools-bar-button-color:            #000000;
+/** @type {Color} @default #ffffff */
+$tools-bar-button-background-color: #ffffff;
+/** @type {Color} @default #F0B323 */
+$brand-color:                       #F0B323;
+/** @type {Color} @default #F0B323 */
+$progress-bar-color:                #F0B323;
+/** @type {Color} @default #dddddd */
+$progress-bar-background-color:     #dddddd;
+/** @type {Color} @default #F0B323 */
+$bottom-icons-tabs-color:           #F0B323;
+/** @type {Color} @default #ffffff */
+$bottom-icons-tabs-active-color:    #ffffff;
+/** @type {Color} @default #141B4D */
+$bottom-bar-background-color:       #141B4D;
+/** @type {Color} @default #f52727 */
+$bottom-badge-tabs-color:           #f52727;
+/** @type {Color} @default #ffffff */
+$bottom-badge-text-tabs-color:      #ffffff;

@@ -1,0 +1,241 @@
+/**
+ * @file src/theme/custom/_login-mixins.scss
+ * @description Reusable layout building blocks for login pages.
+ *
+ * @section Login Mixins
+ * @description Reusable layout building blocks for login pages.
+ */
+
+/**
+ * @mixin login-header-theme
+ * @description Force header and button colors to match the login background.
+ */
+@mixin login-header-theme() {
+	--core-header-toolbar-background: var(--login-screen-blue);
+	--core-header-toolbar-color: #ffffff;
+	--core-header-buttons-background: var(--core-header-toolbar-background);
+	--core-header-buttons-color: #ffffff;
+}
+
+/**
+ * @mixin login-palette-fixed
+ * @description Keep login form colors stable regardless of dark mode.
+ */
+@mixin login-palette-fixed() {
+	--core-login-background: var(--login-sheet-background);
+	--core-login-text-color: var(--login-sheet-text-color);
+	--core-login-input-background: var(--login-sheet-background);
+	--core-login-input-color: var(--login-sheet-text-color);
+}
+
+/**
+ * @mixin login-screen-layout
+ * @description Apply the login screen background and scroll layout.
+ * @param {String} $align
+ * @param {List} $padding
+ */
+@mixin login-screen-layout(
+	$align: var(--login-screen-align-default),
+	$padding: var(--login-screen-padding)
+) {
+	ion-content {
+		--background: var(--login-screen-background) !important;
+		background: var(--login-screen-background);
+	}
+
+	ion-content::part(scroll) {
+		min-height: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: $align;
+		align-items: center;
+		padding: $padding !important;
+		box-sizing: border-box;
+	}
+}
+
+/**
+ * @mixin login-sheet-box
+ * @description Standard sheet/card styling used by login pages.
+ * @param {List} $radius
+ * @param {List} $padding
+ * @param {List} $shadow
+ * @param {List} $width
+ */
+@mixin login-sheet-box(
+	$radius: var(--login-sheet-radius),
+	$padding: var(--login-sheet-padding),
+	$shadow: var(--login-sheet-shadow),
+	$width: var(--login-sheet-width)
+) {
+	width: $width;
+	background: var(--login-sheet-background);
+	border-radius: $radius;
+	padding: $padding;
+	box-shadow: $shadow;
+	box-sizing: border-box;
+}
+
+/**
+ * @mixin login-sheet-container
+ * @description Apply the standard sheet to limited-width wrappers.
+ */
+@mixin login-sheet-container() {
+	.list-item-limited-width {
+		@include login-sheet-box();
+	}
+}
+
+/**
+ * @mixin login-rounded-controls
+ * @description Round inputs and buttons and ensure borders exist.
+ * @note
+ * Button borders use --login-button-border-color so specific buttons can override the color.
+ */
+@mixin login-rounded-controls() {
+	--core-input-radius: var(--login-control-radius);
+
+	.core-login-form ion-item {
+		width: var(--login-control-width);
+		max-width: var(--login-control-max-width);
+		margin-left: auto;
+		margin-right: auto;
+		margin-bottom: var(--login-control-gap);
+		--min-height: var(--login-input-height);
+		height: auto;
+		--border-width: var(--login-control-border-width);
+		--border-color: var(--login-control-border-color);
+		--border-radius: var(--login-control-radius);
+		--padding-start: var(--login-input-padding-x);
+		--padding-end: var(--login-input-padding-x);
+		--inner-border-width: 0;
+		--background: var(--core-login-input-background);
+	}
+
+	.core-login-form ion-icon[slot="start"] {
+		color: var(--login-control-icon-color);
+		font-size: var(--login-control-icon-size);
+		margin-inline-end: var(--login-control-icon-gap);
+	}
+
+	.core-login-form ion-input {
+		font-size: var(--login-input-font-size);
+	}
+
+	.core-login-form ion-input-password-toggle {
+		/* Reduce the left margin to keep the eye icon closer to the right edge. */
+		margin-inline-start: var(--login-input-toggle-gap);
+		margin-inline-end: 0;
+	}
+
+	.core-login-methods ion-button,
+	.core-login-sign-up ion-button {
+		width: var(--login-control-width);
+		max-width: var(--login-control-max-width);
+		margin-left: auto !important;
+		margin-right: auto !important;
+		margin-top: 0;
+		margin-bottom: var(--login-control-gap);
+		min-height: var(--login-button-height);
+		--border-radius: var(--login-control-radius);
+		--border-width: var(--login-control-border-width);
+		--border-style: solid;
+		--border-color: var(--login-button-border-color);
+		--padding-start: var(--login-button-padding-x);
+		--padding-end: var(--login-button-padding-x);
+	}
+
+	.core-login-forgotten-password {
+		width: auto;
+		max-width: none;
+		margin-left: auto;
+		margin-right: auto;
+		margin-bottom: 0;
+		margin-top: var(--login-secondary-action-margin-top);
+		text-align: center;
+		--border-width: 0;
+		--border-color: transparent;
+		--background: transparent;
+		--ion-color-base: currentColor;
+		--color: var(--login-secondary-action-color);
+		text-decoration: none !important;
+		text-decoration-color: transparent !important;
+		font-size: var(--login-secondary-action-font-size);
+		opacity: var(--login-secondary-action-opacity);
+	}
+
+	.core-login-forgotten-password::part(native) {
+		border: 0;
+		box-shadow: none;
+	}
+
+	.core-login-methods-separator {
+		margin-top: var(--login-separator-margin-top);
+		padding: var(--login-separator-padding-y) 0;
+	}
+}
+
+/**
+ * @mixin login-greeting
+ * @description Style the greeting headline above the login form.
+ */
+@mixin login-greeting() {
+	.core-login-greeting {
+		margin: var(--login-greeting-margin-top) 0 var(--login-greeting-margin-bottom);
+		font-size: var(--login-greeting-font-size);
+		font-weight: var(--login-greeting-font-weight);
+		line-height: var(--login-greeting-line-height);
+		color: var(--login-greeting-color);
+		text-align: center;
+	}
+}
+
+/**
+ * @mixin login-primary-action
+ * @description Emphasize the primary login button label.
+ * @note
+ * Uses --login-button-border-color to avoid specificity collisions with generic button rules.
+ */
+@mixin login-primary-action() {
+	.core-login-login-button {
+		font-size: var(--login-primary-action-font-size);
+		font-weight: var(--login-primary-action-font-weight);
+		--background: var(--login-primary-action-background);
+		--color: var(--login-primary-action-color);
+		--login-button-border-color: var(--login-primary-action-background);
+		--background-activated: var(--login-primary-action-background);
+		--background-hover: var(--login-primary-action-background);
+		--background-focused: var(--login-primary-action-background);
+		--background-activated-opacity: 1;
+		--background-hover-opacity: 1;
+		--background-focused-opacity: 1;
+		margin-top: 0;
+		margin-bottom: var(--login-primary-action-margin-bottom);
+		opacity: var(--login-primary-action-opacity) !important;
+	}
+
+	.core-login-login-button::part(native) {
+		font-weight: var(--login-primary-action-font-weight);
+		opacity: var(--login-primary-action-opacity) !important;
+	}
+}
+
+/**
+ * @mixin login-full-width-content
+ * @description Remove width constraints so content spans full width.
+ */
+@mixin login-full-width-content() {
+	ion-content::part(scroll) {
+		min-height: 100%;
+		display: block;
+		padding: 0 !important;
+		box-sizing: border-box;
+	}
+
+	ion-content.limited-width > :not([slot]) {
+		max-width: none;
+		margin-left: 0 !important;
+		margin-right: 0 !important;
+		width: 100%;
+	}
+}
